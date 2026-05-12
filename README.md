@@ -1,4 +1,4 @@
-# TransNetV2 Video Shot Detection - Go Implementation
+# TransNetV2 Video Shot Detection - C++ Implementation
 
 ## 项目介绍 | Project Introduction
 
