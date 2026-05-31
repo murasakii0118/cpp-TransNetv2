@@ -1,4 +1,2 @@
-src\TransNet-embedding\model_data.cpp filter=lfs diff=lfs merge=lfs -text
-src\TransNetDLL-embedding\model_data.cpp filter=lfs diff=lfs merge=lfs -text
 src/TransNet-embedding/model_data.cpp filter=lfs diff=lfs merge=lfs -text
 src/TransNetDLL-embedding/model_data.cpp filter=lfs diff=lfs merge=lfs -text
