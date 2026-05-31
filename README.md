@@ -2,143 +2,151 @@
 
 ## 项目介绍 | Project Introduction
 
-本项目是TransNetV2视频镜头检测模型的C++实现版本，支持动态输入形状、多线程推理和视频自动切割。
+本项目是TransNetV2视频镜头检测模型的C++实现版本，包含5个子项目，支持动态输入形状、多线程推理和视频自动切割。
 
-This is a C++ implementation of the TransNetV2 video shot boundary detection model, featuring dynamic input shapes, multi-threaded inference, and automatic video splitting.
+This is a C++ implementation of the TransNetV2 video shot boundary detection model with 5 subprojects, featuring dynamic input shapes, multi-threaded inference, and automatic video splitting.
 
-### 本项目部分代码使用AI工具辅助生成 | Part of the code in this project is generated with the assistance of AI tools
 ---
 
-## 主要特性 | Key Features
+## 子项目列表 | Subprojects
 
-### 🚀 高性能推理 | High-Performance Inference
-- **多线程并行处理** | Multi-threaded parallel processing
-  - 4个线程同时进行推理
-  - 4 threads running inference simultaneously
-- **动态形状支持** | Dynamic shape support
-  - 支持任意长度的视频输入
-  - Supports variable-length video input
-- **模型嵌入** | Embedded model
-  - 模型数据直接嵌入可执行文件
-  - Model data embedded in executable
-  - 无需外部模型文件
-  - No external model file required
-
-### 🎬 完整工具链 | Complete Tool Chain
-- **transnet.exe** - 视频镜头检测推理
-- **video_splitter.exe** - 视频自动切割
-- **transnet_dll.dll** - C ABI接口库
-
-### 🔧 技术栈 | Technology Stack
-- PyTorch (LibTorch) - 模型推理
-- OpenCV 4.12.0 - 视频处理
-- CMake - 项目构建
-- C++17 - 编程语言
+| 子项目 | Description | 使用模型 |
+|--------|-------------|---------|
+| **TransNet** | 外部模型文件版本 | External model file |
+| **TransNet-embedding** | 嵌入模型的可执行文件 | Embedded in executable |
+| **TransNetDLL** | 外部模型的DLL | External model file |
+| **TransNetDLL-embedding** | 嵌入模型的DLL | Embedded in DLL |
+| **video_splitter** | 视频切割工具 | N/A |
 
 ---
 
 ## 项目结构 | Project Structure
 
 ```
-go-TransNet/
-├── archive/
-│   ├── src/
-│   │   ├── transnet.cpp          # 推理主程序 | Main inference program
-│   │   ├── transnet_dll.cpp       # DLL实现 | DLL implementation
-│   │   ├── transnet_dll.h         # DLL头文件 | DLL header
-│   │   ├── video_splitter.cpp     # 视频切割工具 | Video splitter
-│   │   ├── model_data.cpp         # 嵌入模型数据 | Embedded model data
-│   │   ├── model_data.h           # 模型数据头 | Model data header
-│   │   ├── model_to_header.py     # 模型转换脚本 | Model conversion script
-│   │   └── test_model.py          # 测试脚本 | Test script
-│   ├── libtorch/                   # PyTorch库 | PyTorch libraries
-│   ├── opencv4120/                 # OpenCV库 | OpenCV libraries
-│   ├── install/                    # 编译输出 | Build output
-│   └── CMakeLists.txt              # CMake配置 | CMake configuration
-├── example/                         # 示例视频 | Example videos
-└── build/                          # 构建目录 | Build directory
+cpp-TransNet/
+├── CMakeLists.txt                    # 主构建配置 | Main build configuration
+├── README.md                         # 项目文档 | Project documentation
+│
+├── src/                              # 源代码目录 | Source code directory
+│   ├── common/                       # 公共代码 | Common code
+│   │   ├── common.h                  # 公共头文件 | Common header
+│   │   └── common.cpp                # 公共实现 | Common implementation
+│   │
+│   ├── TransNet/                     # 子项目1: 外部模型版本 | Subproject 1: External model version
+│   │   ├── CMakeLists.txt
+│   │   └── main.cpp
+│   │
+│   ├── TransNet-embedding/          # 子项目2: 嵌入版本 | Subproject 2: Embedded version
+│   │   ├── CMakeLists.txt
+│   │   ├── main.cpp
+│   │   ├── model_data.h
+│   │   └── model_data.cpp
+│   │
+│   ├── TransNetDLL/                  # 子项目3: 外部模型DLL | Subproject 3: External model DLL
+│   │   ├── CMakeLists.txt
+│   │   ├── transnet_dll.cpp
+│   │   └── transnet_dll.h
+│   │
+│   ├── TransNetDLL-embedding/        # 子项目4: 嵌入DLL | Subproject 4: Embedded DLL
+│   │   ├── CMakeLists.txt
+│   │   ├── transnet_dll.cpp
+│   │   ├── transnet_dll.h
+│   │   ├── model_data.h
+│   │   └── model_data.cpp
+│   │
+│   └── video_splitter/               # 子项目5: 视频切割 | Subproject 5: Video splitter
+│       ├── CMakeLists.txt
+│       └── main.cpp
+│
+├── libtorch/                         # PyTorch库 | PyTorch libraries
+├── opencv4120/                       # OpenCV库 | OpenCV libraries
+├── example/                          # 示例视频 | Example videos
+├── install/                          # 编译输出 | Build output
+└── build/                            # 构建目录 | Build directory
 ```
 
 ---
 
 ## 快速开始 | Quick Start
 
-### 编译项目 | Building the Project
+### 1. 下载依赖 | Download Dependencies
+
+需要下载以下依赖库：
+
+- **LibTorch** (PyTorch C++): https://pytorch.org/cppinstall/
+  - 下载 libtorch-win-shared-with-deps-latest.zip
+  - Extract to: `libtorch/`
+
+- **OpenCV** (4.12.0): https://opencv.org/releases/
+  - 下载 opencv-4.12.0-windows-x64-vc17.exe
+  - Extract to: `opencv4120/`
+
+### 2. 编译项目 | Building the Project
 
 ```bash
-cd archive
+cd cpp-TransNet
 mkdir build
 cd build
 cmake .. -G "Visual Studio 17 2022" -A x64
 cmake --build . --config Release
 ```
 
-### 运行推理 | Running Inference
+### 3. 运行程序 | Running Programs
 
+#### 外部模型版本（需要提供模型文件路径）
 ```bash
-# 使用默认输出目录 ./output
-# Using default output directory ./output
-transnet.exe video.mp4
-
-# 指定输出目录
-# Specify output directory
-transnet.exe video.mp4 my_output
+TransNet.exe transnetv2_scripted_dynamic.pt video.mp4 [output_dir]
 ```
 
-### 视频切割 | Video Splitting
-
+#### 嵌入版本（模型已嵌入可执行文件）
 ```bash
-# 使用默认输出目录 ./segments
-# Using default output directory ./segments
-video_splitter.exe video.mp4 output/scenes.txt
+TransNet-embedding.exe video.mp4 [output_dir]
+```
 
-# 指定输出目录
-# Specify output directory
-video_splitter.exe video.mp4 output/scenes.txt my_segments
+#### 视频切割
+```bash
+video_splitter.exe video.mp4 scenes.txt [output_dir]
 ```
 
 ---
 
 ## 使用示例 | Usage Examples
 
-### 1. 镜头检测 | Shot Detection
-
-```cpp
-// transnet.exe video.mp4
-//
-// 输出文件 | Output files:
-// - output/predictions.txt    # 每帧的预测概率 | Per-frame prediction probabilities
-// - output/scenes.txt        # 场景边界 | Scene boundaries
-```
-
-**predictions.txt 格式** | Format:
-```
-0.123456 0.234567  # single_pred many_pred
-0.234567 0.345678
-...
-```
-
-**scenes.txt 格式** | Format:
-```
-0 64        # start_frame end_frame
-65 154
-155 244
-...
-```
-
-### 2. 视频切割 | Video Splitting
+### 1. 外部模型版本推理 | External Model Version Inference
 
 ```bash
-# 切割视频为多个片段
-# Split video into multiple segments
-video_splitter.exe video.mp4 output/scenes.txt segments
+# 需要提供模型文件路径
+TransNet.exe transnetv2_scripted_dynamic.pt video.mp4
 ```
 
-**输出文件命名规则** | Output naming convention:
+### 2. 嵌入版本推理 | Embedded Version Inference
+
+```bash
+# 使用默认输出目录 ./output
+TransNet-embedding.exe video.mp4
+
+# 指定输出目录
+TransNet-embedding.exe video.mp4 my_output
 ```
-scene_0000_0_64_video.mp4    # scene_ID_startframe_endframe_originalname.mp4
-scene_0001_65_154_video.mp4
-...
+
+### 3. DLL使用示例 | DLL Usage Example
+
+```cpp
+#include "transnet_dll.h"
+
+// 创建实例
+void* handle = transnet_create();
+transnet_set_num_threads(handle, 4);
+transnet_load_video(handle, "video.mp4");
+transnet_run_inference(handle);
+transnet_save_results(handle, "./output");
+transnet_destroy(handle);
+```
+
+### 4. 视频切割 | Video Splitting
+
+```bash
+video_splitter.exe video.mp4 output/scenes.txt segments
 ```
 
 ---
@@ -148,110 +156,27 @@ scene_0001_65_154_video.mp4
 ### 多线程推理 | Multi-threaded Inference
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    Input Video                          │
-└─────────────────────────────────────────────────────────┘
-                          │
-                          ▼
-┌─────────────────────────────────────────────────────────┐
-│                   Frame Splitting                        │
-│         (Divide video into 4 segments)                  │
-└─────────────────────────────────────────────────────────┘
-                          │
-            ┌─────────────┼─────────────┐
-            ▼             ▼             ▼
-    ┌───────────┐  ┌───────────┐  ┌───────────┐
-    │ Thread 0  │  │ Thread 1  │  │ Thread 2  │  Thread 3
-    │  Frames   │  │  Frames   │  │  Frames   │  (Frames
-    │   0-3129  │  │ 3130-6259 │  │6260-9389  │   9390-12517)
-    └─────┬─────┘  └─────┬─────┘  └─────┬─────┘  └────┬─────┘
-          │              │              │              │
-          ▼              ▼              ▼              ▼
-    ┌─────────────────────────────────────────────────┐
-    │              TransNetV2 Inference                │
-    │           (Parallel Model Forward)               │
-    └─────────────────────────────────────────────────┘
-                          │
-                          ▼
-    ┌─────────────────────────────────────────────────┐
-    │               Result Aggregation                 │
-    └─────────────────────────────────────────────────┘
-                          │
-                          ▼
-    ┌─────────────────────────────────────────────────┐
-    │         predictions.txt + scenes.txt            │
-    └─────────────────────────────────────────────────┘
-```
-
-### 视频切割流程 | Video Splitting Flow
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                    Input Video                          │
-└─────────────────────────────────────────────────────────┘
-                          │
-                          ▼
-┌─────────────────────────────────────────────────────────┐
-│                    scenes.txt                           │
-│              (start_frame end_frame)                    │
-└─────────────────────────────────────────────────────────┘
-                          │
-            ┌─────────────┼─────────────┐
-            ▼             ▼             ▼
-    ┌───────────┐  ┌───────────┐  ┌───────────┐
-    │ Segment 0 │  │ Segment 1 │  │ Segment 2 │  ...
-    │  Frame    │  │  Frame    │  │  Frame    │
-    │  0-64     │  │  65-154   │  │  155-244  │
-    └─────┬─────┘  └─────┬─────┘  └─────┬─────┘
-          │              │              │
-          ▼              ▼              ▼
-    ┌─────────────────────────────────────────────────┐
-    │           scene_0000_0_64.mp4                  │
-    │           scene_0001_65_154.mp4                │
-    │           scene_0002_155_244.mp4                │
-    └─────────────────────────────────────────────────┘
-```
-
----
-
-## DLL接口 | DLL Interface
-
-### 函数列表 | Function List
-
-```cpp
-// 创建/销毁句柄 | Create/Destroy handle
-void* transnet_create();
-void transnet_destroy(void* handle);
-
-// 加载视频或文件夹 | Load video or folder
-int32_t transnet_load_video(void* handle, const char* video_path);
-int32_t transnet_load_folder(void* handle, const char* folder_path);
-
-// 设置线程数 | Set thread count
-void transnet_set_num_threads(void* handle, int32_t num_threads);
-
-// 运行推理 | Run inference
-int32_t transnet_run_inference(void* handle);
-
-// 获取结果 | Get results
-TransNetResults transnet_get_results(void* handle);
-TransNetScenes transnet_get_scenes(void* handle, float threshold);
-
-// 保存结果 | Save results
-int32_t transnet_save_results(void* handle, const char* output_dir);
-```
-
-### 使用示例 | Usage Example
-
-```cpp
-#include "transnet_dll.h"
-
-void* handle = transnet_create();
-transnet_set_num_threads(handle, 4);
-transnet_load_video(handle, "video.mp4");
-transnet_run_inference(handle);
-transnet_save_results(handle, "./output");
-transnet_destroy(handle);
+Input Video
+    │
+    ▼
+Frame Splitting (Divide video into 4 segments)
+    │
+    ├──────────────────────┐
+    ▼         ▼           ▼
+Thread 0   Thread 1   Thread 2   Thread 3
+Frames    Frames    Frames    Frames
+0-3129    3130-6259 6260-9389 9390-12517
+    │         │           │           │
+    └─────────┴───────────┴───────────┘
+    │
+    ▼
+TransNetV2 Inference (Parallel)
+    │
+    ▼
+Result Aggregation
+    │
+    ▼
+predictions.txt + scenes.txt
 ```
 
 ---
@@ -260,35 +185,24 @@ transnet_destroy(handle);
 
 ### 内存优化 | Memory Optimization
 - 视频帧不再一次性全部加载到内存
-- Video frames are not all loaded into memory at once
 - 每个线程独立打开视频文件并读取所需帧
-- Each thread independently opens the video file and reads required frames
 
 ### 并行策略 | Parallel Strategy
 - 4线程同时处理不同视频段
-- 4 threads processing different video segments simultaneously
 - 使用 `std::thread` 和 `std::atomic` 管理并发
-- Using `std::thread` and `std::atomic` for concurrency management
-
-### 编码器选择 | Encoder Selection
-- 使用H.264/AVC编码器 (`avc1`) 确保兼容性
-- Using H.264/AVC encoder (`avc1`) for compatibility
-- 保持原始视频的FPS和分辨率
-- Maintaining original video's FPS and resolution
 
 ---
 
 ## 依赖项 | Dependencies
 
 ### 必需 | Required
-- **LibTorch 2.0+** - PyTorch C++库 | PyTorch C++ library
-- **OpenCV 4.12.0** - 计算机视觉库 | Computer vision library
-- **CMake 3.18+** - 构建工具 | Build tool
-- **Visual Studio 2022** 或等价编译器 | or equivalent compiler
+- **LibTorch 2.0+** - PyTorch C++库
+- **OpenCV 4.12.0** - 计算机视觉库
+- **CMake 3.18+** - 构建工具
+- **Visual Studio 2022** - 编译器
 
 ### 模型嵌入 | Model Embedding
 - `model_to_header.py` - 将PyTorch模型转换为C++头文件
-- Converts PyTorch model to C++ header file
 
 ---
 
@@ -296,20 +210,40 @@ transnet_destroy(handle);
 
 | 文件 | File | 说明 | Description |
 |------|------|------|-------------|
-| `transnet.cpp` | Main inference program | 镜头检测主程序，支持多线程推理 |
-| `transnet_dll.cpp` | DLL implementation | C ABI兼容的动态链接库实现 |
-| `video_splitter.cpp` | Video splitter | 读取scenes.txt切割视频为片段 |
+| `src/TransNet/main.cpp` | Main program (external) | 外部模型版本主程序 |
+| `src/TransNet-embedding/main.cpp` | Main program (embedded) | 嵌入版本主程序 |
+| `src/TransNetDLL/transnet_dll.cpp` | DLL implementation (external) | 外部模型DLL实现 |
+| `src/TransNetDLL-embedding/transnet_dll.cpp` | DLL implementation (embedded) | 嵌入版本DLL实现 |
+| `src/video_splitter/main.cpp` | Video splitter | 视频切割工具 |
 | `model_data.cpp` | Embedded model | 嵌入的TransNetV2模型数据 |
 | `model_to_header.py` | Model converter | PyTorch模型转C++头文件脚本 |
-| `test_model.py` | Test script | 模型测试和验证脚本 |
 
 ---
 
-## 许可证 | License
+## DLL接口 | DLL Interface
 
-本项目基于TransNetV2原项目，遵循相同许可证。
+```cpp
+// 创建/销毁句柄
+void* transnet_create(void);
+void transnet_destroy(void* handle);
 
-This project is based on the original TransNetV2 and follows the same license.
+// 加载视频或文件夹
+int32_t transnet_load_video(void* handle, const char* video_path);
+int32_t transnet_load_folder(void* handle, const char* folder_path);
+
+// 设置线程数
+void transnet_set_num_threads(void* handle, int32_t num_threads);
+
+// 运行推理
+int32_t transnet_run_inference(void* handle);
+
+// 获取结果
+TransNetResults transnet_get_results(void* handle);
+TransNetScenes transnet_get_scenes(void* handle, float threshold);
+
+// 保存结果
+int32_t transnet_save_results(void* handle, const char* output_dir);
+```
 
 ---
 
@@ -324,6 +258,17 @@ This project is based on the original TransNetV2 and follows the same license.
 
 ## 版本历史 | Version History
 
+### v2.0 (2026-05-31)
+- ✅ 拆分为5个子项目 | Split into 5 subprojects
+  - TransNet (外部模型版本)
+  - TransNet-embedding (嵌入版本)
+  - TransNetDLL (外部模型DLL)
+  - TransNetDLL-embedding (嵌入DLL)
+  - video_splitter (视频切割工具)
+- ✅ 公共代码提取 | Common code extraction
+- ✅ 模块化构建系统 | Modular build system
+- ✅ 统一源码目录 | Unified source directory structure
+
 ### v1.0 (2026-05-12)
 - ✅ 支持动态输入形状 | Dynamic input shape support
 - ✅ 4线程并行推理 | 4-thread parallel inference
@@ -331,11 +276,3 @@ This project is based on the original TransNetV2 and follows the same license.
 - ✅ 视频自动切割功能 | Automatic video splitting
 - ✅ C ABI DLL接口 | C ABI DLL interface
 - ✅ 中文英文双语文档 | Bilingual documentation (Chinese/English)
-
----
-
-## 联系方式 | Contact
-
-如有问题或建议，请提交Issue。
-
-For questions or suggestions, please submit an Issue.

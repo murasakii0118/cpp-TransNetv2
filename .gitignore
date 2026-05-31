@@ -1,0 +1,7 @@
+build
+libtorch
+opencv4120
+*.dll
+*.exe
+.vscode
+*.mp4
